@@ -1,0 +1,44 @@
+{
+  "name": "task-timer",
+  "version": "1.0.0",
+  "description": "Kompakter Sci-Fi Kanban-Timer für den Desktop",
+  "main": "main.js",
+  "author": "Umut Ilkay Ergün",
+  "license": "MIT",
+  "scripts": {
+    "dev:renderer": "vite --port 5175",
+    "dev:electron": "electron .",
+    "dev": "concurrently \"npm run dev:renderer\" \"wait-on http://localhost:5175 && npm run dev:electron\"",
+    "build:renderer": "vite build",
+    "dist": "powershell -ExecutionPolicy Bypass -File build-release.ps1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.umutilkay.task-timer",
+    "productName": "Task Timer",
+    "copyright": "Copyright © 2026 Umut Ilkay Ergün",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "dir", "arch": ["x64"] }]
+    }
+  }
+}
